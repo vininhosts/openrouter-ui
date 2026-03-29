@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenRouter UI</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <p class="eyebrow">Local AI Atelier</p>
+          <h1>OpenRouter</h1>
+          <p class="subtle">A private desktop-grade studio for fast model switching, elegant chat, and local memory.</p>
+        </div>
+        <div class="sidebar-badges">
+          <span class="badge-pill">Local-first</span>
+          <span class="badge-pill">Model search</span>
+          <span class="badge-pill">Free mode</span>
+        </div>
+        <button id="newChatButton" class="primary-button">Start New Chat</button>
+        <div class="sidebar-section">
+          <label class="field-label" for="historySearch">History</label>
+          <input id="historySearch" class="text-input" type="search" placeholder="Search saved chats" />
+          <div id="conversationList" class="conversation-list"></div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <section class="hero-card">
+          <div>
+            <p class="eyebrow">Control Deck</p>
+            <h2>Use OpenRouter without the OpenRouter website.</h2>
+            <p class="hero-copy">Search every model, stay on free routes when you want, and keep your conversations right here on your Mac.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-label">Mode</span>
+              <strong>Browser + local proxy</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Storage</span>
+              <strong>Local browser only</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Shortcut</span>
+              <strong>Cmd/Ctrl + Enter</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="topbar">
+          <div class="control-group">
+            <label class="field-label" for="modelSearch">Model</label>
+            <input id="modelSearch" class="text-input" type="search" placeholder="Search models" />
+          </div>
+          <div class="control-group wide">
+            <label class="field-label" for="modelSelect">Available Models</label>
+            <select id="modelSelect" class="select-input"></select>
+          </div>
+          <label class="toggle">
+            <input id="freeOnlyToggle" type="checkbox" checked />
+            <span>Free only</span>
+          </label>
+        </section>
+
+        <section class="settings-row">
+          <div class="control-group wide">
+            <label class="field-label" for="systemPrompt">System Prompt</label>
+            <textarea id="systemPrompt" class="textarea-input" rows="2" placeholder="Optional system instruction"></textarea>
+          </div>
+          <div class="control-group compact">
+            <label class="field-label" for="temperature">Temperature</label>
+            <input id="temperature" class="text-input" type="number" min="0" max="2" step="0.1" value="0.7" />
+          </div>
+        </section>
+
+        <section class="preset-row">
+          <button class="preset-chip" type="button" data-prompt="You are a sharp, concise assistant. Prefer actionable answers.">General</button>
+          <button class="preset-chip" type="button" data-prompt="You are an expert coding assistant. Return direct implementation guidance and precise code when useful.">Coding</button>
+          <button class="preset-chip" type="button" data-prompt="You are a thoughtful writing partner. Improve tone, flow, and clarity while preserving intent.">Writing</button>
+          <button class="preset-chip" type="button" data-prompt="You are a research assistant. Structure your answer with key facts, tradeoffs, and next steps.">Research</button>
+          <button class="preset-chip danger-chip" type="button" data-clear-system="true">Clear system prompt</button>
+        </section>
+
+        <section id="statusBar" class="status-bar">Loading models...</section>
+
+        <section id="messages" class="messages"></section>
+
+        <form id="composer" class="composer">
+          <textarea id="userInput" class="composer-input" rows="4" placeholder="Ask anything"></textarea>
+          <div class="composer-actions">
+            <button type="button" id="clearButton" class="secondary-button">Clear</button>
+            <button type="submit" id="sendButton" class="primary-button">Send</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="message-header">
+          <div class="message-role"></div>
+        </div>
+        <div class="message-content"></div>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

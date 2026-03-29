@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title>OpenRouter UI</title>
+  <defs>
+    <linearGradient id="warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb96c"/>
+      <stop offset="100%" stop-color="#b94f24"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#201712"/>
+  <circle cx="128" cy="128" r="82" fill="none" stroke="url(#warm)" stroke-width="22"/>
+  <path d="M77 128h102M128 77v102" stroke="#fff6eb" stroke-width="18" stroke-linecap="round"/>
+</svg>
